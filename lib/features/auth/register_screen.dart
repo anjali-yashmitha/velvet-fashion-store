@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/colors.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/primary_button.dart';
-import '../../../shared/widgets/velvet_fashion_logo.dart';
 import 'widgets/header_curve_clipper.dart';
 
 class RegisterScreen extends StatelessWidget {
@@ -21,11 +20,15 @@ class RegisterScreen extends StatelessWidget {
                 height: 320,
                 width: double.infinity,
                 color: AppColors.headerMauve,
-                child: const SafeArea(
+                child: SafeArea(
                   child: Center(
                     child: Padding(
-                      padding: EdgeInsets.all(32.0),
-                      child: VelvetFashionLogo(),
+                      padding: const EdgeInsets.all(32.0),
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                        height: 160,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
                 ),

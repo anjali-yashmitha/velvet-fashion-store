@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/colors.dart';
 import '../../shared/dummy_data/dummy_data.dart';
 import 'package:go_router/go_router.dart';
+import '../../shared/widgets/custom_app_bar.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -9,19 +10,12 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profile'),
-        backgroundColor: AppColors.headerMauve,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () => context.go('/login'),
-          )
-        ],
-      ),
+      appBar: const CustomAppBar(),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
+          const Text('Profile', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 16),
           const CircleAvatar(
             radius: 50,
             backgroundColor: AppColors.textFieldBackground,

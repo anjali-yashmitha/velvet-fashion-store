@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/colors.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/primary_button.dart';
-import '../../../shared/widgets/velvet_fashion_logo.dart';
 import 'widgets/header_curve_clipper.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -23,12 +22,15 @@ class LoginScreen extends StatelessWidget {
                 height: 320, // Slightly increased to fit the stacked text nicely
                 width: double.infinity,
                 color: AppColors.headerMauve,
-                child: const SafeArea(
+                child: SafeArea(
                   child: Center(
                     child: Padding(
-                      padding: EdgeInsets.only(top: 20.0, bottom: 40.0),
-                      // Swapped the image out for the custom code-based logo
-                      child: VelvetFashionLogo(),
+                      padding: const EdgeInsets.only(top: 20.0, bottom: 40.0),
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                        height: 160, // Provides enough height for the tall illustration
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
                 ),

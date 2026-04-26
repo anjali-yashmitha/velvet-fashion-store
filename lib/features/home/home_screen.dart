@@ -1,173 +1,235 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../shared/dummy_data/dummy_data.dart';
-import '../../shared/widgets/product_card.dart';
-import '../../shared/widgets/velvet_fashion_logo.dart';
 import '../../core/constants/colors.dart';
+import '../../shared/widgets/custom_app_bar.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  // Viewport fraction of 0.85 exactly matches the spacing in your Figma file,
+  // allowing the side cards to peek in just the right amount.
+  late PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(viewportFraction: 0.85, initialPage: 0);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: _buildAppBar(context),
+      backgroundColor: AppColors.backgroundBeige,
+      appBar: const CustomAppBar(),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // 1. Horizontal Category Chips
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               child: Row(
                 children: [
                   _buildTopChip('Trending', true),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 12),
                   _buildTopChip('Most Purchased', false),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 12),
                   _buildTopChip('40% off', false),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 12),
                   _buildTopChip('Today\'s Deal', false),
                 ],
               ),
             ),
-            
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: Stack(
-                  children: [
-                    Image.asset('assets/images/floral_dress.png', height: 400, width: double.infinity, fit: BoxFit.cover),
-                    Positioned(
-                      top: 16,
-                      right: 16,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(color: AppColors.error, borderRadius: BorderRadius.circular(20)),
-                        child: const Text('20% off', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                      ),
-                    ),
-                    const Positioned(
-                      bottom: 24,
-                      left: 16,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Floral Party Dress', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
-                          Text('Flat 40% off on all the dress', style: TextStyle(color: Colors.white, fontSize: 14)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+
+            // 2. Main Prominent Carousel (Sharp corners, no shadows)
+            SizedBox(
+              height: 420,
+              child: PageView.builder(
+                controller: _pageController,
+                itemCount: 4, 
+                itemBuilder: (context, index) {
+                  return _buildCarouselCard(index);
+                },
               ),
             ),
-            
-            const SizedBox(height: 24),
-            
+
+            const SizedBox(height: 32),
+
+            // 3. Popular Categories 
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0),
-              child: Text('Popular Categories', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              child: Text(
+                'Popular Categories', 
+                style: TextStyle(
+                  fontSize: 16, 
+                  fontWeight: FontWeight.w600, 
+                  color: Colors.black
+                )
+              ),
             ),
             const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _buildCategoryCircle(Icons.shopping_bag, const Color(0xFFDFB9AD)),
-                _buildCategoryCircle(Icons.checkroom, const Color(0xFFEBE0A3)),
-                _buildCategoryCircle(Icons.dry_cleaning, const Color(0xFFB8B8E8)),
-                _buildCategoryCircle(Icons.layers, const Color(0xFFC2DBC0)),
-              ],
-            ),
-            
-            const SizedBox(height: 24),
-            
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Recommended for you', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  GestureDetector(
-                    onTap: () => context.push('/shop'),
-                    child: const Text('See All', style: TextStyle(color: AppColors.primaryPink, fontWeight: FontWeight.bold)),
-                  ),
+                  // Exact hex colors extracted from your Figma screenshot
+                  _buildCategoryCircle(Icons.shopping_bag, const Color(0xFFE8C9C1), const Color(0xFFD14A28)), 
+                  _buildCategoryCircle(Icons.dry_cleaning, const Color(0xFFEBE0A3), const Color(0xFF8B8000)),
+                  _buildCategoryCircle(Icons.checkroom, const Color(0xFFD0CFF4), const Color(0xFF2853C3)),
+                  _buildCategoryCircle(Icons.layers, const Color(0xFFC9DCC8), const Color(0xFF3D8252)),
                 ],
               ),
             ),
+
+            const SizedBox(height: 32),
+
+            // 4. Recommended For You
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.0),
+              child: Text(
+                'Recommended for you', 
+                style: TextStyle(
+                  fontSize: 16, 
+                  fontWeight: FontWeight.w600, 
+                  color: Colors.black
+                )
+              ),
+            ),
             const SizedBox(height: 16),
-            
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.60,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                ),
-                itemCount: 4,
+            SizedBox(
+              height: 160, // Adjusted to match the aspect ratio of the bottom images
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                itemCount: DummyData.products.length,
                 itemBuilder: (context, index) {
                   final product = DummyData.products[index];
-                  return ProductCard(
-                    product: product,
-                    onTap: () => context.push('/product/${product.id}'),
+                  return Container(
+                    width: 110,
+                    margin: const EdgeInsets.only(right: 16),
+                    // Sharp corners applied here as well
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.zero,
+                      child: Image.asset(
+                        product.imagePath,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   );
                 },
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 32),
           ],
         ),
       ),
     );
   }
 
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(
-      backgroundColor: AppColors.headerMauve,
-      title: const VelvetFashionLogo(scale: 0.4),
-      actions: [
-        IconButton(icon: const Icon(Icons.notifications, color: Colors.black, size: 30), onPressed: () {}),
-        Container(
-          margin: const EdgeInsets.only(right: 16),
-          decoration: const BoxDecoration(color: Color(0xFFE5B5B5), shape: BoxShape.circle),
-          child: IconButton(
-            icon: const Icon(Icons.shopping_cart, color: Colors.black, size: 28),
-            onPressed: () => context.push('/cart'),
-          ),
-        ),
-      ],
-    );
-  }
 
   Widget _buildTopChip(String label, bool isSelected) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFFCC4242) : Colors.transparent,
-        border: Border.all(color: isSelected ? const Color(0xFFCC4242) : AppColors.textLight),
-        borderRadius: BorderRadius.circular(20),
+        color: isSelected ? const Color(0xFFCC4242) : Colors.transparent, 
+        border: Border.all(
+          color: isSelected ? const Color(0xFFCC4242) : const Color(0xFFBDBDBD),
+          width: 1,
+        ),
+        // Perfect pill shape
+        borderRadius: BorderRadius.circular(30),
       ),
       child: Text(
         label,
         style: TextStyle(
-          color: isSelected ? Colors.white : AppColors.textDark,
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+          color: isSelected ? Colors.white : Colors.black87,
+          fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+          fontSize: 14,
         ),
       ),
     );
   }
 
-  Widget _buildCategoryCircle(IconData icon, Color bgColor) {
+  Widget _buildCarouselCard(int index) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8.0), // Spacing between carousel items
+      // Removed all BoxShadows and BorderRadii to match the flat, sharp design
+      decoration: const BoxDecoration(
+        borderRadius: BorderRadius.zero, 
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.zero,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              'assets/images/floral_dress.png', 
+              fit: BoxFit.cover,
+            ),
+            // Subtle gradient to ensure the white text pops
+            Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.center,
+                  colors: [Colors.black54, Colors.transparent],
+                ),
+              ),
+            ),
+            // Discount Badge
+            Positioned(
+              top: 16,
+              right: 16,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFCC4242), 
+                  borderRadius: BorderRadius.circular(20)
+                ),
+                child: const Text('20% off', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13)),
+              ),
+            ),
+            // Text Overlay
+            const Positioned(
+              bottom: 20,
+              left: 16,
+              right: 16, 
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Floral Party Dress', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                  SizedBox(height: 4),
+                  Text('Flat 40% off on all the dress', style: TextStyle(color: Colors.white70, fontSize: 14)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCategoryCircle(IconData icon, Color bgColor, Color iconColor) {
     return Container(
       width: 70,
       height: 70,
       decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
-      child: Icon(icon, size: 30, color: AppColors.primaryPink),
+      child: Icon(icon, size: 34, color: iconColor),
     );
   }
 }

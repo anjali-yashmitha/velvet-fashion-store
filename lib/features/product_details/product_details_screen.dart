@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../shared/dummy_data/dummy_data.dart';
 import '../../core/constants/colors.dart';
-import '../../shared/widgets/velvet_fashion_logo.dart';
 import 'package:go_router/go_router.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
@@ -17,16 +17,46 @@ class ProductDetailsScreen extends StatelessWidget {
       backgroundColor: AppColors.backgroundBeige,
       appBar: AppBar(
         backgroundColor: AppColors.headerMauve,
-        title: const VelvetFashionLogo(scale: 0.4),
-        leading: const BackButton(),
+        elevation: 0,
+        toolbarHeight: 80,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
+        titleSpacing: 16,
+        leading: const BackButton(color: Colors.black),
+        title: Image.asset(
+          'assets/images/logo.png',
+          height: 70,
+          fit: BoxFit.contain,
+          alignment: Alignment.centerLeft,
+        ),
         actions: [
-          IconButton(icon: const Icon(Icons.notifications, color: Colors.black, size: 30), onPressed: () {}),
-          Container(
-            margin: const EdgeInsets.only(right: 16),
-            decoration: const BoxDecoration(color: Color(0xFFE5B5B5), shape: BoxShape.circle),
+          Padding(
+            padding: const EdgeInsets.only(right: 8.0),
             child: IconButton(
-              icon: const Icon(Icons.shopping_cart, color: Colors.black, size: 28),
-              onPressed: () => context.push('/cart'),
+              icon: const Icon(Icons.notifications, color: Colors.black, size: 34),
+              onPressed: () {},
+              splashRadius: 24,
+            ),
+          ),
+          Container(
+            margin: const EdgeInsets.only(right: 16, left: 4),
+            decoration: const BoxDecoration(
+              color: Color(0xFFEAA5A2),
+              shape: BoxShape.circle,
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(50),
+                onTap: () => context.push('/cart'),
+                child: const Padding(
+                  padding: EdgeInsets.all(12.0),
+                  child: Icon(
+                    Icons.shopping_cart,
+                    color: Colors.black,
+                    size: 28,
+                  ),
+                ),
+              ),
             ),
           ),
         ],

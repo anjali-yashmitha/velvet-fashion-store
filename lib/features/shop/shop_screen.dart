@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../shared/dummy_data/dummy_data.dart';
 import '../../shared/widgets/product_card.dart';
 import '../../shared/widgets/category_chip.dart';
-import '../../shared/widgets/velvet_fashion_logo.dart';
 import '../../core/constants/colors.dart';
+import '../../shared/widgets/custom_app_bar.dart';
+import 'package:flutter/material.dart';
 
 class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key});
@@ -19,21 +20,7 @@ class _ShopScreenState extends State<ShopScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppColors.headerMauve,
-        title: const VelvetFashionLogo(scale: 0.4),
-        actions: [
-          IconButton(icon: const Icon(Icons.notifications, color: Colors.black, size: 30), onPressed: () {}),
-          Container(
-            margin: const EdgeInsets.only(right: 16),
-            decoration: const BoxDecoration(color: Color(0xFFE5B5B5), shape: BoxShape.circle),
-            child: IconButton(
-              icon: const Icon(Icons.shopping_cart, color: Colors.black, size: 28),
-              onPressed: () => context.push('/cart'),
-            ),
-          ),
-        ],
-      ),
+      appBar: const CustomAppBar(),
       body: Column(
         children: [
           Padding(
