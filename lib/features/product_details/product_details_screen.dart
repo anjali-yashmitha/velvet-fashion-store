@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../shared/dummy_data/dummy_data.dart';
 import '../../core/constants/colors.dart';
+import '../../shared/widgets/velvet_fashion_logo.dart';
 import 'package:go_router/go_router.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
@@ -16,7 +17,7 @@ class ProductDetailsScreen extends StatelessWidget {
       backgroundColor: AppColors.backgroundBeige,
       appBar: AppBar(
         backgroundColor: AppColors.headerMauve,
-        title: Image.asset('assets/images/logo.png', height: 40),
+        title: const VelvetFashionLogo(scale: 0.4),
         leading: const BackButton(),
         actions: [
           IconButton(icon: const Icon(Icons.notifications, color: Colors.black, size: 30), onPressed: () {}),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/colors.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/primary_button.dart';
+import '../../../shared/widgets/velvet_fashion_logo.dart';
 import 'widgets/header_curve_clipper.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -11,39 +12,55 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backgroundBeige,
       body: SingleChildScrollView(
         child: Column(
           children: [
+            // Top Header Curve with Logo
             ClipPath(
               clipper: HeaderCurveClipper(),
               child: Container(
-                height: 300,
+                height: 320, // Slightly increased to fit the stacked text nicely
                 width: double.infinity,
                 color: AppColors.headerMauve,
-                child: SafeArea(
+                child: const SafeArea(
                   child: Center(
                     child: Padding(
-                      padding: const EdgeInsets.all(32.0),
-                      child: Image.asset('assets/images/logo.png'),
+                      padding: EdgeInsets.only(top: 20.0, bottom: 40.0),
+                      // Swapped the image out for the custom code-based logo
+                      child: VelvetFashionLogo(),
                     ),
                   ),
                 ),
               ),
             ),
+            
+            // Main Form Content
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 16),
+                  
+                  // Login Title
                   Text(
                     'Login',
-                    style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 40),
+                    style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                          fontSize: 42,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.black,
+                        ),
                   ),
                   const SizedBox(height: 8),
+                  
+                  // Sign Up Link Row
                   Row(
                     children: [
-                      Text('Don\'t have an account ? ', style: Theme.of(context).textTheme.bodyLarge),
+                      Text(
+                        'Don\'t have an account ? ',
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 16),
+                      ),
                       GestureDetector(
                         onTap: () => context.go('/register'),
                         child: Text(
@@ -51,51 +68,96 @@ class LoginScreen extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                                 color: AppColors.primaryPink,
                                 fontWeight: FontWeight.bold,
+                                fontSize: 16,
                               ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 40),
-                  const CustomTextField(
+                  
+                  // Phone Number Field with Vertical Divider
+                  CustomTextField(
                     hintText: '',
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      child: Text('+94 |', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    prefixIcon: IntrinsicHeight(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const SizedBox(width: 20),
+                          const Text(
+                            '+94',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold, 
+                              fontSize: 16, 
+                              color: Colors.black
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          const VerticalDivider(
+                            color: Colors.grey,
+                            thickness: 1,
+                            indent: 12,
+                            endIndent: 12,
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: 24),
+                  
+                  // Password Field
                   const CustomTextField(
                     hintText: 'Password',
                     obscureText: true,
-                    prefixIcon: Icon(Icons.lock, color: AppColors.textLight),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Forgot Password?',
-                    style: TextStyle(color: AppColors.primaryPink, fontWeight: FontWeight.bold, fontSize: 16),
+                    prefixIcon: Icon(Icons.lock, color: Colors.grey),
                   ),
                   const SizedBox(height: 24),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: PrimaryButton(
-                      text: 'Login',
-                      onPressed: () => context.go('/home'),
+                  
+                  // Forgot Password
+                  const Text(
+                    'Forgot Password?',
+                    style: TextStyle(
+                      color: AppColors.primaryPink,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
                     ),
                   ),
+                  const SizedBox(height: 8), // Adjusted spacing to match the layout flow
+                  
+                  // Login Button
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: SizedBox(
+                      width: 140, // Defines the pill width seen in Figma
+                      height: 50,
+                      child: PrimaryButton(
+                        text: 'Login',
+                        onPressed: () => context.go('/home'),
+                      ),
+                    ),
+                  ),
+                  
                   const SizedBox(height: 40),
+                  
+                  // Social Login Icons
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.facebook, size: 40),
-                      const SizedBox(width: 20),
-                      Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(width: 2)),
-                        child: const Icon(Icons.g_mobiledata, size: 30),
+                      const Icon(Icons.facebook, size: 38, color: Colors.black),
+                      const SizedBox(width: 24),
+                      // Since Material doesn't have a standard 'G' icon, text works perfectly
+                      const Text(
+                        'G',
+                        style: TextStyle(
+                          fontSize: 34, 
+                          fontWeight: FontWeight.bold, 
+                          color: Colors.black
+                        ),
                       ),
-                      const SizedBox(width: 20),
-                      const Icon(Icons.camera_alt_outlined, size: 40), // Placeholder for IG
+                      const SizedBox(width: 24),
+                      // Stand-in for Instagram
+                      const Icon(Icons.camera_alt_outlined, size: 36, color: Colors.black), 
                     ],
                   ),
                   const SizedBox(height: 40),

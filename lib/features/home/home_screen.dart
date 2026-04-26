@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../shared/dummy_data/dummy_data.dart';
 import '../../shared/widgets/product_card.dart';
+import '../../shared/widgets/velvet_fashion_logo.dart';
 import '../../core/constants/colors.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -128,7 +129,7 @@ class HomeScreen extends StatelessWidget {
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
       backgroundColor: AppColors.headerMauve,
-      title: Image.asset('assets/images/logo.png', height: 40),
+      title: const VelvetFashionLogo(scale: 0.4),
       actions: [
         IconButton(icon: const Icon(Icons.notifications, color: Colors.black, size: 30), onPressed: () {}),
         Container(
