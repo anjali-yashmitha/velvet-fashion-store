@@ -119,15 +119,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 itemCount: DummyData.products.length,
                 itemBuilder: (context, index) {
                   final product = DummyData.products[index];
-                  return Container(
-                    width: 110,
-                    margin: const EdgeInsets.only(right: 16),
-                    // Sharp corners applied here as well
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.zero,
-                      child: Image.asset(
-                        product.imagePath,
-                        fit: BoxFit.cover,
+                  return GestureDetector(
+                    onTap: () => context.push('/product/${product.id}'),
+                    child: Container(
+                      width: 110,
+                      margin: const EdgeInsets.only(right: 16),
+                      // Sharp corners applied here as well
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.zero,
+                        child: Image.asset(
+                          product.imagePath,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                   );
@@ -225,11 +228,14 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildCategoryCircle(IconData icon, Color bgColor, Color iconColor) {
-    return Container(
-      width: 70,
-      height: 70,
-      decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
-      child: Icon(icon, size: 34, color: iconColor),
+    return GestureDetector(
+      onTap: () => context.push('/shop'),
+      child: Container(
+        width: 70,
+        height: 70,
+        decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
+        child: Icon(icon, size: 34, color: iconColor),
+      ),
     );
   }
 }

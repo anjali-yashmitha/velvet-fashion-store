@@ -166,7 +166,7 @@ class ProductDetailsScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () => context.push('/cart'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFCD9696), 
                             foregroundColor: Colors.black,
@@ -178,7 +178,7 @@ class ProductDetailsScreen extends StatelessWidget {
                       const SizedBox(width: 16),
                       Expanded(
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () => context.push('/checkout'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFA51D1D),
                             elevation: 0,

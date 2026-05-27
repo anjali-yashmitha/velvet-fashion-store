@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/colors.dart';
+import 'package:go_router/go_router.dart';
 import '../dummy_data/models.dart';
 
 class ProductCard extends StatelessWidget {
@@ -67,6 +68,45 @@ class ProductCard extends StatelessWidget {
                 style: const TextStyle(
                   color: AppColors.textDark,
                   fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: SizedBox(
+                  height: 30,
+                  child: ElevatedButton(
+                    onPressed: () => context.push('/cart'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFCD9696),
+                      foregroundColor: Colors.black,
+                      padding: EdgeInsets.zero,
+                      textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                      elevation: 0,
+                    ),
+                    child: const Text('Add to Cart'),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: SizedBox(
+                  height: 30,
+                  child: ElevatedButton(
+                    onPressed: () => context.push('/checkout'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFA51D1D),
+                      padding: EdgeInsets.zero,
+                      textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                      elevation: 0,
+                    ),
+                    child: const Text('Buy Now'),
+                  ),
                 ),
               ),
             ],
