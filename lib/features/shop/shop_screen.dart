@@ -1,9 +1,7 @@
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../shared/dummy_data/dummy_data.dart';
 import '../../shared/widgets/product_card.dart';
 import '../../shared/widgets/category_chip.dart';
-import '../../core/constants/colors.dart';
 import '../../shared/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 
@@ -28,7 +26,12 @@ class _ShopScreenState extends State<ShopScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Shop', style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 32)),
+                Text(
+                  'Shop',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.displayLarge?.copyWith(fontSize: 32),
+                ),
                 const Icon(Icons.search, size: 32),
               ],
             ),
@@ -38,13 +41,29 @@ class _ShopScreenState extends State<ShopScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                CategoryChip(label: 'All', isSelected: _selectedTabIndex == 0, onTap: () => setState(() => _selectedTabIndex = 0)),
+                CategoryChip(
+                  label: 'All',
+                  isSelected: _selectedTabIndex == 0,
+                  onTap: () => setState(() => _selectedTabIndex = 0),
+                ),
                 const SizedBox(width: 8),
-                CategoryChip(label: 'Frocks', isSelected: _selectedTabIndex == 1, onTap: () => setState(() => _selectedTabIndex = 1)),
+                CategoryChip(
+                  label: 'Frocks',
+                  isSelected: _selectedTabIndex == 1,
+                  onTap: () => setState(() => _selectedTabIndex = 1),
+                ),
                 const SizedBox(width: 8),
-                CategoryChip(label: 'Blouse', isSelected: _selectedTabIndex == 2, onTap: () => setState(() => _selectedTabIndex = 2)),
+                CategoryChip(
+                  label: 'Blouse',
+                  isSelected: _selectedTabIndex == 2,
+                  onTap: () => setState(() => _selectedTabIndex = 2),
+                ),
                 const SizedBox(width: 8),
-                CategoryChip(label: 'T-Shirts', isSelected: _selectedTabIndex == 3, onTap: () => setState(() => _selectedTabIndex = 3)),
+                CategoryChip(
+                  label: 'T-Shirts',
+                  isSelected: _selectedTabIndex == 3,
+                  onTap: () => setState(() => _selectedTabIndex = 3),
+                ),
               ],
             ),
           ),

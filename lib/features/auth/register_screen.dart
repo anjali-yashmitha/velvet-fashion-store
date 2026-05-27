@@ -3,10 +3,49 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/colors.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/primary_button.dart';
+import '../../../services/auth_service.dart'; // Import the new service
 import 'widgets/header_curve_clipper.dart';
 
-class RegisterScreen extends StatelessWidget {
+class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  bool _isLoading = false;
+
+  Future<void> _handleSignUp() async {
+    setState(() => _isLoading = true);
+    try {
+      await AuthService().signUpWithEmailPassword(
+        _emailController.text.trim(),
+        _passwordController.text.trim(),
+        _nameController.text.trim(),
+      );
+      if (mounted) context.go('/home'); // Go to home on success
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,17 +81,23 @@ class RegisterScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text(
                     'Create Account',
-                    style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 36),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.displayLarge?.copyWith(fontSize: 36),
                   ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Text('Already have an account ', style: Theme.of(context).textTheme.bodyLarge),
+                      Text(
+                        'Already have an account ',
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
                       GestureDetector(
                         onTap: () => context.go('/login'),
                         child: Text(
                           'sign in',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(
                                 color: AppColors.primaryPink,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -61,40 +106,32 @@ class RegisterScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 40),
-                  const CustomTextField(
+                  CustomTextField(
                     hintText: 'Name:',
+                    controller: _nameController,
                   ),
                   const SizedBox(height: 24),
-                  const CustomTextField(
-                    hintText: 'Email/Phone:',
+                  CustomTextField(
+                    hintText: 'Email:',
+                    controller: _emailController,
                   ),
                   const SizedBox(height: 24),
-                  const CustomTextField(
+                  CustomTextField(
                     hintText: 'Password:',
                     obscureText: true,
+                    controller: _passwordController,
                   ),
                   const SizedBox(height: 32),
                   Align(
                     alignment: Alignment.centerRight,
-                    child: PrimaryButton(
-                      text: 'Sign Up',
-                      onPressed: () => context.go('/home'),
-                    ),
-                  ),
-                  const SizedBox(height: 40),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.facebook, size: 40),
-                      const SizedBox(width: 20),
-                      Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(width: 2)),
-                        child: const Icon(Icons.g_mobiledata, size: 30),
-                      ),
-                      const SizedBox(width: 20),
-                      const Icon(Icons.camera_alt_outlined, size: 40),
-                    ],
+                    child: _isLoading
+                        ? const CircularProgressIndicator(
+                            color: AppColors.primaryPink,
+                          )
+                        : PrimaryButton(
+                            text: 'Sign Up',
+                            onPressed: _handleSignUp,
+                          ),
                   ),
                   const SizedBox(height: 40),
                 ],

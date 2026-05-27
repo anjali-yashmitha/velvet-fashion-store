@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../shared/dummy_data/dummy_data.dart';
 import '../../core/constants/colors.dart';
@@ -60,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 420,
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: 4, 
+                itemCount: 4,
                 itemBuilder: (context, index) {
                   return _buildCarouselCard(index);
                 },
@@ -69,16 +68,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: 32),
 
-            // 3. Popular Categories 
+            // 3. Popular Categories
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0),
               child: Text(
-                'Popular Categories', 
+                'Popular Categories',
                 style: TextStyle(
-                  fontSize: 16, 
-                  fontWeight: FontWeight.w600, 
-                  color: Colors.black
-                )
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -88,10 +87,26 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   // Exact hex colors extracted from your Figma screenshot
-                  _buildCategoryCircle(Icons.shopping_bag, const Color(0xFFE8C9C1), const Color(0xFFD14A28)), 
-                  _buildCategoryCircle(Icons.dry_cleaning, const Color(0xFFEBE0A3), const Color(0xFF8B8000)),
-                  _buildCategoryCircle(Icons.checkroom, const Color(0xFFD0CFF4), const Color(0xFF2853C3)),
-                  _buildCategoryCircle(Icons.layers, const Color(0xFFC9DCC8), const Color(0xFF3D8252)),
+                  _buildCategoryCircle(
+                    Icons.shopping_bag,
+                    const Color(0xFFE8C9C1),
+                    const Color(0xFFD14A28),
+                  ),
+                  _buildCategoryCircle(
+                    Icons.dry_cleaning,
+                    const Color(0xFFEBE0A3),
+                    const Color(0xFF8B8000),
+                  ),
+                  _buildCategoryCircle(
+                    Icons.checkroom,
+                    const Color(0xFFD0CFF4),
+                    const Color(0xFF2853C3),
+                  ),
+                  _buildCategoryCircle(
+                    Icons.layers,
+                    const Color(0xFFC9DCC8),
+                    const Color(0xFF3D8252),
+                  ),
                 ],
               ),
             ),
@@ -102,17 +117,18 @@ class _HomeScreenState extends State<HomeScreen> {
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0),
               child: Text(
-                'Recommended for you', 
+                'Recommended for you',
                 style: TextStyle(
-                  fontSize: 16, 
-                  fontWeight: FontWeight.w600, 
-                  color: Colors.black
-                )
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
               ),
             ),
             const SizedBox(height: 16),
             SizedBox(
-              height: 160, // Adjusted to match the aspect ratio of the bottom images
+              height:
+                  160, // Adjusted to match the aspect ratio of the bottom images
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -144,12 +160,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-
   Widget _buildTopChip(String label, bool isSelected) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFFCC4242) : Colors.transparent, 
+        color: isSelected ? const Color(0xFFCC4242) : Colors.transparent,
         border: Border.all(
           color: isSelected ? const Color(0xFFCC4242) : const Color(0xFFBDBDBD),
           width: 1,
@@ -170,20 +185,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildCarouselCard(int index) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 8.0), // Spacing between carousel items
+      margin: const EdgeInsets.symmetric(
+        horizontal: 8.0,
+      ), // Spacing between carousel items
       // Removed all BoxShadows and BorderRadii to match the flat, sharp design
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.zero, 
-      ),
+      decoration: const BoxDecoration(borderRadius: BorderRadius.zero),
       child: ClipRRect(
         borderRadius: BorderRadius.zero,
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(
-              'assets/images/floral_dress.png', 
-              fit: BoxFit.cover,
-            ),
+            Image.asset('assets/images/floral_dress.png', fit: BoxFit.cover),
             // Subtle gradient to ensure the white text pops
             Container(
               decoration: const BoxDecoration(
@@ -199,25 +211,45 @@ class _HomeScreenState extends State<HomeScreen> {
               top: 16,
               right: 16,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFCC4242), 
-                  borderRadius: BorderRadius.circular(20)
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
                 ),
-                child: const Text('20% off', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13)),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFCC4242),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Text(
+                  '20% off',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                  ),
+                ),
               ),
             ),
             // Text Overlay
             const Positioned(
               bottom: 20,
               left: 16,
-              right: 16, 
+              right: 16,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Floral Party Dress', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                  Text(
+                    'Floral Party Dress',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                   SizedBox(height: 4),
-                  Text('Flat 40% off on all the dress', style: TextStyle(color: Colors.white70, fontSize: 14)),
+                  Text(
+                    'Flat 40% off on all the dress',
+                    style: TextStyle(color: Colors.white70, fontSize: 14),
+                  ),
                 ],
               ),
             ),

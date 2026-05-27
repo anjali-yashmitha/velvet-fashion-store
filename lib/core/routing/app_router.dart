@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../features/auth/login_screen.dart';
 import '../../features/auth/register_screen.dart';
@@ -17,11 +18,21 @@ final _shellNavigatorKey = GlobalKey<NavigatorState>();
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/login',
+
+  redirect: (context, state) {
+    final isLoggedIn = FirebaseAuth.instance.currentUser != null;
+    final isLoggingIn =
+        state.matchedLocation == '/login' ||
+        state.matchedLocation == '/register';
+
+    if (!isLoggedIn && !isLoggingIn) return '/login'; // Force login
+    if (isLoggedIn && isLoggingIn)
+      return '/home'; // Skip login if already signed in
+    return null;
+  },
+
   routes: [
-    GoRoute(
-      path: '/login',
-      builder: (context, state) => const LoginScreen(),
-    ),
+    GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
     GoRoute(
       path: '/register',
       builder: (context, state) => const RegisterScreen(),
@@ -32,13 +43,11 @@ final appRouter = GoRouter(
         return DashboardScreen(child: child);
       },
       routes: [
-        GoRoute(
-          path: '/home',
-          builder: (context, state) => const HomeScreen(),
-        ),
+        GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
         GoRoute(
           path: '/favorites',
-          builder: (context, state) => const Scaffold(body: Center(child: Text('Favorites'))),
+          builder: (context, state) =>
+              const Scaffold(body: Center(child: Text('Favorites'))),
         ),
         GoRoute(
           path: '/profile',
@@ -46,10 +55,7 @@ final appRouter = GoRouter(
         ),
       ],
     ),
-    GoRoute(
-      path: '/shop',
-      builder: (context, state) => const ShopScreen(),
-    ),
+    GoRoute(path: '/shop', builder: (context, state) => const ShopScreen()),
     GoRoute(
       path: '/product/:id',
       builder: (context, state) {
@@ -57,10 +63,7 @@ final appRouter = GoRouter(
         return ProductDetailsScreen(productId: id);
       },
     ),
-    GoRoute(
-      path: '/cart',
-      builder: (context, state) => const CartScreen(),
-    ),
+    GoRoute(path: '/cart', builder: (context, state) => const CartScreen()),
     GoRoute(
       path: '/checkout',
       builder: (context, state) => const CheckoutScreen(),
