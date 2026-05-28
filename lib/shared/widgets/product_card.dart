@@ -112,7 +112,13 @@ class ProductCard extends StatelessWidget {
                 child: SizedBox(
                   height: 30,
                   child: ElevatedButton(
-                    onPressed: () => context.push('/checkout'),
+                    onPressed: () {
+                      // 1. Add the item to the memory bank first!
+                      context.read<CartProvider>().addItem(product);
+                      
+                      // 2. Immediately jump to the checkout screen
+                      context.push('/checkout');
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFA51D1D),
                       padding: EdgeInsets.zero,
