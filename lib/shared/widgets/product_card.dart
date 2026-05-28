@@ -7,24 +7,30 @@ import '../dummy_data/models.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
-  final VoidCallback onTap;
+  final VoidCallback? onTap; // 1. Ensure you have this onTap variable!
 
   const ProductCard({
     super.key,
     required this.product,
-    required this.onTap,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    // 2. Wrap your main layout in a GestureDetector
     return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(0),
+      onTap: onTap, // 3. This triggers the navigation when the picture is clicked!
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
               child: Image.asset(
                 product.imagePath,
                 fit: BoxFit.cover,
@@ -133,6 +139,7 @@ class ProductCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }

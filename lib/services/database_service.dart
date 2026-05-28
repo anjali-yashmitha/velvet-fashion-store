@@ -35,6 +35,32 @@ class DatabaseService {
     }
   }
 
+  // Fetch a single product by ID
+  Future<Product?> getProductById(String id) async {
+    try {
+      DocumentSnapshot doc = await _db.collection('products').doc(id).get();
+      if (!doc.exists) return null;
+      
+      Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+      return Product(
+        id: doc.id,
+        name: data['name'] ?? '',
+        imagePath: data['imagePath'] ?? '',
+        price: (data['price'] ?? 0).toDouble(), 
+        rating: (data['rating'] ?? 0).toDouble(),
+        soldCount: data['soldCount'] ?? 0,
+        category: data['category'] ?? '',
+        isSpecialOffer: data['isSpecialOffer'] ?? false,
+        specialOfferPercentage: data['specialOfferPercentage'] != null 
+            ? (data['specialOfferPercentage']).toDouble() 
+            : null,
+      );
+    } catch (e) {
+      debugPrint("Error fetching product: $e");
+      return null;
+    }
+  }
+
   // Function to save a new order to Firestore
   Future<void> placeOrder(Map<String, dynamic> orderData) async {
     try {
