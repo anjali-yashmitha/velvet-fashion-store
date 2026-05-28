@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../shared/dummy_data/dummy_data.dart';
+import '../../shared/dummy_data/models.dart';
+import '../../services/database_service.dart';
 import '../../core/constants/colors.dart';
 import '../../shared/widgets/custom_app_bar.dart';
 
@@ -127,30 +128,46 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 16),
             SizedBox(
-              height:
-                  160, // Adjusted to match the aspect ratio of the bottom images
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                itemCount: DummyData.products.length,
-                itemBuilder: (context, index) {
-                  final product = DummyData.products[index];
-                  return GestureDetector(
-                    onTap: () => context.push('/product/${product.id}'),
-                    child: Container(
-                      width: 110,
-                      margin: const EdgeInsets.only(right: 16),
-                      // Sharp corners applied here as well
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.zero,
-                        child: Image.asset(
-                          product.imagePath,
-                          fit: BoxFit.cover,
+              height: 160,
+              child: FutureBuilder<List<Product>>(
+                future: DatabaseService().getProducts(),
+                builder: (context, snapshot) {
+                  // 1. Show loading spinner while fetching
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  
+                  // 2. Show error or empty state if something goes wrong
+                  if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
+                    return const Center(child: Text('No products available right now.'));
+                  }
+
+                  // 3. Data arrived successfully! Save it to a variable
+                  final realProducts = snapshot.data!;
+
+                  return ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    itemCount: realProducts.length,
+                    itemBuilder: (context, index) {
+                      final product = realProducts[index];
+                      return GestureDetector(
+                        onTap: () => context.push('/product/${product.id}'),
+                        child: Container(
+                          width: 110,
+                          margin: const EdgeInsets.only(right: 16),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.zero,
+                            child: Image.asset(
+                              product.imagePath,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   );
-                },
+                }
               ),
             ),
             const SizedBox(height: 32),

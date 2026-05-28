@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
-import '../../shared/dummy_data/dummy_data.dart';
+import '../../shared/dummy_data/models.dart';
+import '../../services/database_service.dart';
 import '../../shared/widgets/product_card.dart';
 import '../../shared/widgets/category_chip.dart';
 import '../../shared/widgets/custom_app_bar.dart';
@@ -71,19 +72,51 @@ class _ShopScreenState extends State<ShopScreen> {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.55,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                ),
-                itemCount: DummyData.products.length,
-                itemBuilder: (context, index) {
-                  final product = DummyData.products[index];
-                  return ProductCard(
-                    product: product,
-                    onTap: () => context.push('/product/${product.id}'),
+              child: FutureBuilder<List<Product>>(
+                future: DatabaseService().getProducts(),
+                builder: (context, snapshot) {
+                  // 1. Show loading spinner
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  
+                  // 2. Handle errors or empty database
+                  if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
+                    return const Center(child: Text('No products available.'));
+                  }
+
+                  // 3. Filter the products based on the clicked Category Chip!
+                  final allProducts = snapshot.data!;
+                  List<Product> displayProducts = allProducts;
+                  
+                  if (_selectedTabIndex == 1) {
+                    displayProducts = allProducts.where((p) => p.category == 'Frocks').toList();
+                  } else if (_selectedTabIndex == 2) {
+                    displayProducts = allProducts.where((p) => p.category == 'Blouse').toList();
+                  } else if (_selectedTabIndex == 3) {
+                    displayProducts = allProducts.where((p) => p.category == 'T-Shirts').toList();
+                  }
+
+                  if (displayProducts.isEmpty) {
+                     return const Center(child: Text('No items in this category yet!'));
+                  }
+
+                  // 4. Build the grid with the filtered cloud data
+                  return GridView.builder(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      childAspectRatio: 0.55,
+                      crossAxisSpacing: 16,
+                      mainAxisSpacing: 16,
+                    ),
+                    itemCount: displayProducts.length,
+                    itemBuilder: (context, index) {
+                      final product = displayProducts[index];
+                      return ProductCard(
+                        product: product,
+                        onTap: () => context.push('/product/${product.id}'),
+                      );
+                    },
                   );
                 },
               ),

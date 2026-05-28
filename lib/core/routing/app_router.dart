@@ -25,9 +25,12 @@ final appRouter = GoRouter(
         state.matchedLocation == '/login' ||
         state.matchedLocation == '/register';
 
-    if (!isLoggedIn && !isLoggingIn) return '/login'; // Force login
-    if (isLoggedIn && isLoggingIn)
+    if (!isLoggedIn && !isLoggingIn) {
+      return '/login'; // Force login
+    }
+    if (isLoggedIn && isLoggingIn) {
       return '/home'; // Skip login if already signed in
+    }
     return null;
   },
 

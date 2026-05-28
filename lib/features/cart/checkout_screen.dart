@@ -28,19 +28,15 @@ class CheckoutScreen extends StatelessWidget {
             const SizedBox(height: 24),
             const Text('Delivery Method', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
-            RadioListTile(
+            ListTile(
               title: const Text('Standard Delivery (3-5 days)'),
-              value: 1,
-              groupValue: 1,
-              onChanged: (val) {},
-              activeColor: AppColors.primaryPink,
+              leading: const Icon(Icons.radio_button_checked, color: AppColors.primaryPink),
+              onTap: () {},
             ),
-            RadioListTile(
+            ListTile(
               title: const Text('Express Delivery (1-2 days)'),
-              value: 2,
-              groupValue: 1,
-              onChanged: (val) {},
-              activeColor: AppColors.primaryPink,
+              leading: const Icon(Icons.radio_button_unchecked, color: Colors.grey),
+              onTap: () {},
             ),
             const SizedBox(height: 32),
             SizedBox(
