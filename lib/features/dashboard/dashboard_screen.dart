@@ -20,7 +20,7 @@ class DashboardScreen extends StatelessWidget {
         type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'Favorites'),
+          BottomNavigationBarItem(icon: Icon(Icons.storefront), label: 'Shop'),
           BottomNavigationBarItem(icon: Icon(Icons.account_circle), label: 'Profile'),
         ],
       ),
@@ -30,7 +30,7 @@ class DashboardScreen extends StatelessWidget {
   static int _calculateSelectedIndex(BuildContext context) {
     final String location = GoRouterState.of(context).uri.path;
     if (location.startsWith('/home')) return 0;
-    if (location.startsWith('/favorites')) return 1;
+    if (location.startsWith('/shop')) return 1;
     if (location.startsWith('/profile')) return 2;
     return 0;
   }
@@ -41,7 +41,7 @@ class DashboardScreen extends StatelessWidget {
         context.go('/home');
         break;
       case 1:
-        context.go('/favorites');
+        context.go('/shop');
         break;
       case 2:
         context.go('/profile');

@@ -48,9 +48,8 @@ final appRouter = GoRouter(
       routes: [
         GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
         GoRoute(
-          path: '/favorites',
-          builder: (context, state) =>
-              const Scaffold(body: Center(child: Text('Favorites'))),
+          path: '/shop',
+          builder: (context, state) => const ShopScreen(),
         ),
         GoRoute(
           path: '/profile',
@@ -58,7 +57,6 @@ final appRouter = GoRouter(
         ),
       ],
     ),
-    GoRoute(path: '/shop', builder: (context, state) => const ShopScreen()),
     GoRoute(
       path: '/product/:id',
       builder: (context, state) {
