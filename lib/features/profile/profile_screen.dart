@@ -34,6 +34,15 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
                   
+                  // Add this Account Details button!
+                  ListTile(
+                    leading: const Icon(Icons.manage_accounts_outlined),
+                    title: const Text('Account Details', style: TextStyle(fontSize: 18)),
+                    trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                    onTap: () => context.push('/account-details'), 
+                  ),
+                  const Divider(),
+                  
                   // Navigation button to the new Order History screen
                   ListTile(
                     leading: const Icon(Icons.shopping_bag_outlined),

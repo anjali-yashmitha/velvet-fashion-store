@@ -92,4 +92,29 @@ class DatabaseService {
       return [];
     }
   }
+
+  // Fetch user profile data
+  Future<Map<String, dynamic>?> getUserProfile(String userId) async {
+    try {
+      DocumentSnapshot doc = await _db.collection('users').doc(userId).get();
+      if (doc.exists) {
+        return doc.data() as Map<String, dynamic>;
+      }
+      return null;
+    } catch (e) {
+      debugPrint("Error fetching user profile: $e");
+      return null;
+    }
+  }
+
+  // Update or Create user profile data
+  Future<void> updateUserProfile(String userId, Map<String, dynamic> profileData) async {
+    try {
+      // SetOptions(merge: true) ensures we update existing fields without deleting others
+      await _db.collection('users').doc(userId).set(profileData, SetOptions(merge: true));
+    } catch (e) {
+      debugPrint("Error updating user profile: $e");
+      rethrow;
+    }
+  }
 }
