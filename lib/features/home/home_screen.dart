@@ -205,7 +205,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return GestureDetector(
       onTap: () {
         // Navigate to a specific product ID (hardcoded for the prototype banner)
-        context.push('/product/prod1');
+        context.push('/product/PASTE_YOUR_ID_HERE');
       },
       child: Container(
         margin: const EdgeInsets.symmetric(
