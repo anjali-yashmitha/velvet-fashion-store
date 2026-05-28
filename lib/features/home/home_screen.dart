@@ -201,10 +201,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildCarouselCard(int index) {
-    return Container(
-      margin: const EdgeInsets.symmetric(
-        horizontal: 8.0,
-      ), // Spacing between carousel items
+    // 1. Wrap the widget in a GestureDetector
+    return GestureDetector(
+      onTap: () {
+        // Navigate to a specific product ID (hardcoded for the prototype banner)
+        context.push('/product/prod1');
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(
+          horizontal: 8.0,
+        ), // Spacing between carousel items
       // Removed all BoxShadows and BorderRadii to match the flat, sharp design
       decoration: const BoxDecoration(borderRadius: BorderRadius.zero),
       child: ClipRRect(
@@ -272,6 +278,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
