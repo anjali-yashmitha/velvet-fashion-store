@@ -34,4 +34,36 @@ class DatabaseService {
       return []; // Return empty list if there's an error
     }
   }
+
+  // Function to save a new order to Firestore
+  Future<void> placeOrder(Map<String, dynamic> orderData) async {
+    try {
+      await _db.collection('orders').add(orderData);
+    } catch (e) {
+      debugPrint("Error placing order: $e");
+      rethrow;
+    }
+  }
+
+  // Fetch orders for a specific user
+  Future<List<Map<String, dynamic>>> getUserOrders(String userId) async {
+    try {
+      // Go to the orders collection and find only the ones matching this user
+      QuerySnapshot snapshot = await _db
+          .collection('orders')
+          .where('userId', isEqualTo: userId)
+          .get();
+
+      // Convert the cloud data into a list of maps we can use in Flutter
+      return snapshot.docs.map((doc) {
+        Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+        // Add the document ID so we have a reference to the specific order number
+        data['orderId'] = doc.id; 
+        return data;
+      }).toList();
+    } catch (e) {
+      debugPrint("Error fetching orders: $e");
+      return [];
+    }
+  }
 }

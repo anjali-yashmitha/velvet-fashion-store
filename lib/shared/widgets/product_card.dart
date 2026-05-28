@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/cart_provider.dart';
 import '../../core/constants/colors.dart';
 import 'package:go_router/go_router.dart';
 import '../dummy_data/models.dart';
@@ -79,7 +81,20 @@ class ProductCard extends StatelessWidget {
                 child: SizedBox(
                   height: 30,
                   child: ElevatedButton(
-                    onPressed: () => context.push('/cart'),
+                    // 1. Change the onPressed function here:
+                    onPressed: () {
+                      // Save the item to the memory bank
+                      context.read<CartProvider>().addItem(product);
+                      
+                      // Show a tiny popup notification at the bottom
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('${product.name} added to cart!'),
+                          duration: const Duration(seconds: 1),
+                          backgroundColor: AppColors.primaryPink,
+                        ),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFCD9696),
                       foregroundColor: Colors.black,
