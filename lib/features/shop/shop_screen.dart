@@ -85,11 +85,18 @@ class _ShopScreenState extends State<ShopScreen> {
                     return const Center(child: Text('No products available.'));
                   }
 
-                  // 3. Filter the products based on the clicked Category Chip!
+                  // 1. Grab all products from the database
                   final allProducts = snapshot.data!;
-                  List<Product> displayProducts = allProducts;
+                  List<Product> displayProducts = [];
                   
-                  if (_selectedTabIndex == 1) {
+                  // 2. Filter based on the selected tab
+                  if (_selectedTabIndex == 0) {
+                    // For the "All" tab: Create a copy, shuffle it randomly, and take exactly 4 items
+                    List<Product> shuffledList = List.from(allProducts);
+                    shuffledList.shuffle();
+                    displayProducts = shuffledList.take(4).toList();
+                    
+                  } else if (_selectedTabIndex == 1) {
                     displayProducts = allProducts.where((p) => p.category == 'Frocks').toList();
                   } else if (_selectedTabIndex == 2) {
                     displayProducts = allProducts.where((p) => p.category == 'Blouse').toList();
