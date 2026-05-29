@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
-import '../../core/constants/colors.dart';
 import '../../shared/widgets/custom_app_bar.dart';
 import '../../shared/dummy_data/models.dart';
 import '../../services/database_service.dart';
