@@ -10,7 +10,6 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // This watches our memory bank and automatically updates the screen!
     final cart = context.watch<CartProvider>();
     final cartItems = cart.items.values.toList();
 
@@ -24,15 +23,22 @@ class CartScreen extends StatelessWidget {
             child: Text('My Cart', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
           ),
           Expanded(
-            // If the cart is empty, show a message. Otherwise, show the list of items.
             child: cartItems.isEmpty
                 ? const Center(child: Text('Your cart is empty!', style: TextStyle(fontSize: 18)))
                 : ListView.builder(
                     itemCount: cartItems.length,
                     itemBuilder: (context, index) {
                       final item = cartItems[index];
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                      return Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                        padding: const EdgeInsets.all(8.0),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(color: Colors.grey.shade200, blurRadius: 4, offset: const Offset(0, 2))
+                          ],
+                        ),
                         child: Row(
                           children: [
                             ClipRRect(
@@ -44,17 +50,32 @@ class CartScreen extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(item.product.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                  Text(item.product.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                                   const SizedBox(height: 4),
                                   Text('\$${item.product.price.toStringAsFixed(2)}', style: const TextStyle(color: AppColors.primaryPink, fontWeight: FontWeight.bold)),
+                                  
+                                  // --- NEW: Quantity Controls (+, -) ---
+                                  Row(
+                                    children: [
+                                      IconButton(
+                                        icon: const Icon(Icons.remove_circle_outline, color: Colors.grey),
+                                        onPressed: () => cart.removeSingleItem(item.product.id),
+                                      ),
+                                      Text('${item.quantity}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                      IconButton(
+                                        icon: const Icon(Icons.add_circle_outline, color: AppColors.primaryPink),
+                                        onPressed: () => cart.addItem(item.product),
+                                      ),
+                                    ],
+                                  ),
                                 ],
                               ),
                             ),
-                            Row(
-                              children: [
-                                const SizedBox(width: 8),
-                                Text('Qty: ${item.quantity}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                              ],
+                            
+                            // --- NEW: Trash/Delete Button ---
+                            IconButton(
+                              icon: const Icon(Icons.delete_outline, color: Colors.red),
+                              onPressed: () => cart.removeItem(item.product.id),
                             )
                           ],
                         ),
@@ -63,7 +84,7 @@ class CartScreen extends StatelessWidget {
                   ),
           ),
           
-          // The Bottom Total Bar
+          // Total Amount & Checkout Bar
           Container(
             padding: const EdgeInsets.all(16.0),
             decoration: BoxDecoration(
@@ -86,7 +107,6 @@ class CartScreen extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    // Disable the checkout button if the cart is empty
                     onPressed: cartItems.isEmpty ? null : () => context.push('/checkout'),
                     child: const Text('Proceed to Checkout'),
                   ),
