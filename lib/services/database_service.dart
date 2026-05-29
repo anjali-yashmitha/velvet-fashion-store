@@ -71,22 +71,30 @@ class DatabaseService {
     }
   }
 
-  // Fetch orders for a specific user
+  // Fetch orders for a specific user (Newest First)
   Future<List<Map<String, dynamic>>> getUserOrders(String userId) async {
     try {
-      // Go to the orders collection and find only the ones matching this user
       QuerySnapshot snapshot = await _db
           .collection('orders')
           .where('userId', isEqualTo: userId)
           .get();
 
-      // Convert the cloud data into a list of maps we can use in Flutter
-      return snapshot.docs.map((doc) {
+      // 1. Convert the cloud data into a list
+      List<Map<String, dynamic>> orders = snapshot.docs.map((doc) {
         Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
-        // Add the document ID so we have a reference to the specific order number
         data['orderId'] = doc.id; 
         return data;
       }).toList();
+
+      // 2. Sort the list so the newest dates ('b') come before older dates ('a')
+      orders.sort((a, b) {
+        // We use the orderDate string we saved during checkout
+        String dateA = a['orderDate'] ?? '';
+        String dateB = b['orderDate'] ?? '';
+        return dateB.compareTo(dateA); 
+      });
+
+      return orders;
     } catch (e) {
       debugPrint("Error fetching orders: $e");
       return [];
