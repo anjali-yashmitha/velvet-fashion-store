@@ -27,7 +27,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
         _passwordController.text.trim(),
         _nameController.text.trim(),
       );
-      if (mounted) context.go('/home'); // Go to home on success
+      
+      // Sign out immediately so we aren't automatically logged in
+      await AuthService().signOut();
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Registration successful! Please sign in.'),
+            backgroundColor: AppColors.primaryPink,
+          ),
+        );
+        context.go('/login'); // Go to login on success
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(

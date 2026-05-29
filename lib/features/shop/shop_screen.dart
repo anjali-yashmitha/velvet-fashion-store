@@ -15,6 +15,13 @@ class ShopScreen extends StatefulWidget {
 
 class _ShopScreenState extends State<ShopScreen> {
   int _selectedTabIndex = 1;
+  late Future<List<Product>> _productsFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _productsFuture = DatabaseService().getProducts();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +80,7 @@ class _ShopScreenState extends State<ShopScreen> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: FutureBuilder<List<Product>>(
-                future: DatabaseService().getProducts(),
+                future: _productsFuture,
                 builder: (context, snapshot) {
                   // 1. Show loading spinner
                   if (snapshot.connectionState == ConnectionState.waiting) {
